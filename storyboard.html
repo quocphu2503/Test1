@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storyboard - Grace and Glow Black Opium Deodorant Serum</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0533 0%, #2d1b69 30%, #4a1a8a 60%, #1a0533 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(90deg, #c084fc, #e879f9, #f0abfc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            font-size: 1.2em;
+            color: #c4b5fd;
+            font-weight: 300;
+        }
+
+        .product-reference {
+            background: linear-gradient(135deg, rgba(192,132,252,0.2), rgba(232,121,249,0.1));
+            border: 2px solid #c084fc;
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .product-reference img {
+            width: 250px;
+            height: 300px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+        }
+
+        .product-reference .product-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .product-reference h3 {
+            color: #e879f9;
+            font-size: 1.4em;
+            margin-bottom: 12px;
+        }
+
+        .product-reference ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-reference ul li {
+            padding: 6px 0;
+            color: #e2d9f3;
+            font-size: 0.95em;
+        }
+
+        .product-reference ul li::before {
+            content: "✦ ";
+            color: #c084fc;
+        }
+
+        .storyboard-section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 30px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .storyboard-title {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(90deg, rgba(192,132,252,0.1), rgba(232,121,249,0.2), rgba(192,132,252,0.1));
+            border-radius: 12px;
+        }
+
+        .storyboard-title h2 {
+            font-size: 1.8em;
+            color: #f0abfc;
+        }
+
+        .storyboard-title .subtitle {
+            color: #a78bfa;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 20px;
+        }
+
+        .scene-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(192,132,252,0.3);
+        }
+
+        .scene-card.end-card {
+            border-color: #c084fc;
+            background: rgba(192,132,252,0.08);
+        }
+
+        .scene-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(192,132,252,0.15);
+        }
+
+        .scene-number {
+            font-weight: 700;
+            color: #e879f9;
+            font-size: 0.9em;
+        }
+
+        .scene-time {
+            background: rgba(0,0,0,0.3);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            color: #c4b5fd;
+        }
+
+        .scene-image-container {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #2a1052, #1a0533);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scene-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .placeholder-content {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .placeholder-icon {
+            font-size: 3em;
+            margin-bottom: 8px;
+        }
+
+        .placeholder-text {
+            color: #7c3aed;
+            font-size: 0.8em;
+            font-style: italic;
+        }
+
+        .scene-details {
+            padding: 16px;
+        }
+
+        .scene-details h4 {
+            color: #e879f9;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+
+        .scene-details p {
+            color: #c4b5fd;
+            font-size: 0.85em;
+            line-height: 1.5;
+        }
+
+        .scene-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .meta-tag {
+            background: rgba(192,132,252,0.15);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.7em;
+            color: #a78bfa;
+        }
+
+        .prompt-box {
+            margin-top: 12px;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            border-left: 3px solid #7c3aed;
+        }
+
+        .prompt-box summary {
+            color: #a78bfa;
+            cursor: pointer;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .prompt-box p {
+            margin-top: 8px;
+            font-size: 0.75em;
+            color: #8b7fb5;
+            line-height: 1.4;
+            font-family: monospace;
+        }
+
+        .structure-diagram {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            text-align: center;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .structure-diagram h3 {
+            color: #e879f9;
+            margin-bottom: 20px;
+        }
+
+        .flow-chart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .flow-step {
+            background: rgba(192,132,252,0.15);
+            padding: 12px 16px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(192,132,252,0.3);
+            min-width: 120px;
+        }
+
+        .flow-step .step-time {
+            font-size: 0.7em;
+            color: #7c3aed;
+        }
+
+        .flow-step .step-name {
+            font-weight: 700;
+            color: #e879f9;
+            font-size: 0.9em;
+        }
+
+        .flow-arrow {
+            color: #7c3aed;
+            font-size: 1.5em;
+        }
+
+        .specs-table {
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .specs-table h3 {
+            text-align: center;
+            padding: 20px;
+            color: #e879f9;
+            background: rgba(192,132,252,0.1);
+        }
+
+        .specs-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .specs-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9em;
+        }
+
+        .specs-table td:first-child {
+            color: #a78bfa;
+            font-weight: 600;
+            width: 40%;
+        }
+
+        .specs-table td:last-child {
+            color: #e2d9f3;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: #6b21a8;
+            font-size: 0.85em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.6em;
+            }
+            .scenes-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-reference {
+                flex-direction: column;
+            }
+            .flow-chart {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>STORYBOARD - QUẢNG CÁO 24s</h1>
+        <h2>Grace and Glow Black Opium Smooth Deodorant Serum | 5 Variants</h2>
+    </div>
+
+    <!-- PRODUCT REFERENCE -->
+    <div class="product-reference">
+        <img src="https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m1x4q3j90lxmc6" alt="Grace and Glow Black Opium Deodorant Serum - Product Reference" onerror="this.src=''; this.style.background='linear-gradient(135deg,#6b21a8,#4a1a8a)'; this.style.display='flex'; this.alt='[Product Image Placeholder]'; this.parentElement.querySelector('.fallback-text') && (this.parentElement.querySelector('.fallback-text').style.display='block');">
+        <div class="product-info">
+            <h3>SẢN PHẨM THAM CHIẾU</h3>
+            <ul>
+                <li><strong>Tên:</strong> Grace and Glow Black Opium Smooth Deodorant Serum</li>
+                <li><strong>Dung tích:</strong> 50ml</li>
+                <li><strong>Dạng:</strong> Tuýp lăn serum, màu tím/lavender</li>
+                <li><strong>Thành phần chính:</strong> Niacinamide 5% + AHA 0.5%</li>
+                <li><strong>Công dụng:</strong> Sáng da vùng nách, ngăn mồ hôi, khử mùi, lưu hương lâu</li>
+                <li><strong>Cách dùng:</strong> Thoa từ giữa nách → ra ngoài mọi hướng → đều</li>
+                <li><strong>Thiết kế:</strong> Tuýp tím nhỏ gọn, nắp trắng, chữ trắng/vàng</li>
+                <li><strong>No.1 Best Selling</strong> — Được VTV3 đề cử</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- STRUCTURE DIAGRAM -->
+    <div class="structure-diagram">
+        <h3>CẤU TRÚC CHUNG MỖI KỊCH BẢN (24s)</h3>
+        <div class="flow-chart">
+            <div class="flow-step">
+                <div class="step-time">0-3s</div>
+                <div class="step-name">SETUP</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="step-time">3-9s</div>
+                <div class="step-name">DISASTER</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="step-time">9-16s</div>
+                <div class="step-name">PRODUCT</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="step-time">16-21s</div>
+                <div class="step-name">TRIUMPH</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="step-time">21-24s</div>
+                <div class="step-name">END CARD</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STORYBOARD 1 ==================== -->
+    <div class="storyboard-section">
+        <div class="storyboard-title">
+            <h2>🎬 STORYBOARD 1: "THE ELEVATOR DISASTER"</h2>
+            <div class="subtitle">Location: Office Elevator, Saigon | Duration: 24s | Minimal Dialogue</div>
+        </div>
+        <div class="scenes-grid">
+            <!-- Scene 1 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 1 — SETUP</span>
+                    <span class="scene-time">0-3s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🛗👤☝️</div>
+                        <div class="placeholder-text">Crowded elevator, guy raises arm to grab bar</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Crowded Elevator — Arm Up</h4>
+                    <p>Young Vietnamese man in casual office clothes confidently raises his arm to grab overhead bar. 5-6 people around him, normal day.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Wide Shot</span>
+                        <span class="meta-tag">Eye-level</span>
+                        <span class="meta-tag">Upbeat music</span>
+                    </div>
+                    <details class="prompt-box">
+                        <summary>📋 AI Image Prompt</summary>
+                        <p>A crowded office elevator in Saigon, Vietnam. A young Vietnamese man in casual office clothes confidently raises his right arm to grab the overhead bar. 5-6 people stand around him. Interior elevator with fluorescent lighting. Wide angle, cinematic comedy ad style. --ar 16:9</p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Scene 2 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 2 — DISASTER</span>
+                    <span class="scene-time">3-7s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">💀💀💀🤢</div>
+                        <div class="placeholder-text">People faint like dominoes, grandma covers nose with nón lá</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Domino Faint — Total Chaos</h4>
+                    <p>People faint one by one like dominoes. Elderly woman covers nose with nón lá. Last person crawls toward door. Green stink waves visible.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Quick Pans</span>
+                        <span class="meta-tag">Comedy SFX</span>
+                        <span class="meta-tag">Thud x4</span>
+                    </div>
+                    <details class="prompt-box">
+                        <summary>📋 AI Image Prompt</summary>
+                        <p>Crowded elevator in Saigon. People fainting like dominoes around a Vietnamese man with arm raised. Elderly woman covers nose with nón lá. Green stink waves in air. Exaggerated comedy, cinematic. --ar 16:9</p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Scene 3 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 3 — REALIZATION</span>
+                    <span class="scene-time">7-9s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">😰👃🤮</div>
+                        <div class="placeholder-text">Guy alone, sniffs armpit, face = horror</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>The Sniff — Self-Realization</h4>
+                    <p>Standing alone in empty elevator. Confused → sniffs own armpit → face transforms to pure horror.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Close-up</span>
+                        <span class="meta-tag">Push-in</span>
+                        <span class="meta-tag">Record scratch</span>
+                    </div>
+                    <details class="prompt-box">
+                        <summary>📋 AI Image Prompt</summary>
+                        <p>Close-up of a young Vietnamese man alone in empty elevator, horrified expression sniffing his own armpit. Comedic shock face. Fluorescent lighting, cinematic comedy. --ar 16:9</p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Scene 4 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 4 — PRODUCT INTRO</span>
+                    <span class="scene-time">9-12s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🍜➡️📦</div>
+                        <div class="placeholder-text">Friend slides Grace & Glow across phở table like a spy</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>The Phở Table Slide</h4>
+                    <p>Friend slides purple Grace and Glow tube across phở restaurant table like a secret weapon. Dramatic spy movie vibes.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Low Angle</span>
+                        <span class="meta-tag">Tracking</span>
+                        <span class="meta-tag">Spy music</span>
+                    </div>
+                    <details class="prompt-box">
+                        <summary>📋 AI Image Prompt</summary>
+                        <p>Low angle shot of Vietnamese phở table. A purple Grace and Glow deodorant tube slides dramatically across table. Friend with mysterious expression. Bowls of phở visible. Spy movie lighting. --ar 16:9</p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Scene 5 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 5 — APPLICATION</span>
+                    <span class="scene-time">12-16s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">✨●→✨</div>
+                        <div class="placeholder-text">Close-up: Apply serum center → outward → even</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Product Demo — Center to Outward</h4>
+                    <p>Extreme close-up: applies serum on CLEAN underarm, starting from center of armpit, spreading outward in ALL directions until even coverage. Glow effect.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Macro Lens</span>
+                        <span class="meta-tag">Slow-mo</span>
+                        <span class="meta-tag">Glow SFX</span>
+                    </div>
+                    <details class="prompt-box">
+                        <summary>📋 AI Image Prompt</summary>
+                        <p>Extreme close-up beauty shot of clean smooth underarm. Hand applies purple Grace and Glow serum spreading from center outward. Soft glow effect, lavender tones, macro photography, beauty ad aesthetic. --ar 16:9</p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Scene 6 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 6 — TRIUMPH</span>
+                    <span class="scene-time">16-21s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">😍👃✨👍</div>
+                        <div class="placeholder-text">Next day: girl leans in dreamily, everyone approves</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Next Day — Everyone Loves It</h4>
+                    <p>Same elevator, next day. Guy raises arm. Beautiful girl leans in with eyes closed, smiling dreamily. Others give thumbs up. Warm golden light.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Dolly In</span>
+                        <span class="meta-tag">Golden Light</span>
+                        <span class="meta-tag">Romantic ballad</span>
+                    </div>
+                    <details class="prompt-box">
+                        <summary>📋 AI Image Prompt</summary>
+                        <p>Inside elevator in Saigon. Vietnamese man raises arm. Beautiful woman leans closer, eyes closed, smiling dreamily. Others give thumbs up. Warm golden lighting, romantic, cinematic. --ar 16:9</p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Scene 7 - End Card -->
+            <div class="scene-card end-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 7 — END CARD</span>
+                    <span class="scene-time">21-24s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">📦✨</div>
+                        <div class="placeholder-text">Product shot + "From weapon to wonder. Niacinamide + AHA"</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Product Beauty Shot</h4>
+                    <p>Grace and Glow Black Opium 50ml centered on lavender gradient. Tagline: <strong>"From weapon to wonder. Niacinamide + AHA."</strong></p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Static</span>
+                        <span class="meta-tag">Purple BG</span>
+                        <span class="meta-tag">VO: "Grace and Glow"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STORYBOARD 2 ==================== -->
+    <div class="storyboard-section">
+        <div class="storyboard-title">
+            <h2>🎬 STORYBOARD 2: "THE MOTORBIKE ROMANCE"</h2>
+            <div class="subtitle">Location: Hanoi Street Intersection | Duration: 24s | Minimal Dialogue</div>
+        </div>
+        <div class="scenes-grid">
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 1 — SETUP</span>
+                    <span class="scene-time">0-3s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🏍️😏👋😊🏍️</div>
+                        <div class="placeholder-text">Red light, guy on motorbike waves at girl</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Red Light Flirt</h4>
+                    <p>Busy Hanoi intersection. Handsome guy on motorbike waves flirtatiously at beautiful girl on the next bike. Red light. French colonial buildings behind.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Wide Shot</span>
+                        <span class="meta-tag">Handheld</span>
+                        <span class="meta-tag">Traffic sounds</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 2 — DISASTER</span>
+                    <span class="scene-time">3-6s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">💪🤮🥖💀</div>
+                        <div class="placeholder-text">Arm up → stink wave, bánh mì wilts, xe ôm driver faints</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>The Hair Fix — Stink Wave</h4>
+                    <p>Raises arm to fix hair. Green stink wave radiates. Girl disgusted. Bánh mì on vendor cart wilts. Xe ôm driver faints on his bike.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Slow-mo VFX</span>
+                        <span class="meta-tag">Horror sting</span>
+                        <span class="meta-tag">Wide shot</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 3 — REJECTION</span>
+                    <span class="scene-time">6-9s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">💨🏍️💀😭</div>
+                        <div class="placeholder-text">Girl speeds away leaving tire marks, guy devastated</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Green Light Escape</h4>
+                    <p>Light turns green. Girl ZOOMS away instantly with tire marks and dust cloud. Guy sits alone on his bike, face = devastated.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Wide shot</span>
+                        <span class="meta-tag">Static</span>
+                        <span class="meta-tag">Tire screech SFX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 4 — PRODUCT INTRO</span>
+                    <span class="scene-time">9-12s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🏍️😷👍📦</div>
+                        <div class="placeholder-text">Grab driver in gas mask hands over product, thumbs up</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Grab Driver — Secret Hero</h4>
+                    <p>Grab driver wearing green jacket + gas mask pulls up, hands him the purple Grace and Glow tube, gives thumbs up, drives off immediately.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Medium shot</span>
+                        <span class="meta-tag">Tracking</span>
+                        <span class="meta-tag">Heroic jingle</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 5 — APPLICATION</span>
+                    <span class="scene-time">12-16s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🚿→✨●→✨</div>
+                        <div class="placeholder-text">Wash → Apply serum center → outward → glow</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Wash + Apply Montage</h4>
+                    <p>Quick montage: washes underarm clean, then applies Grace and Glow serum from center of armpit outward in all directions. Even coverage, glow effect.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Close-up</span>
+                        <span class="meta-tag">Warm light</span>
+                        <span class="meta-tag">Transformation music</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 6 — TRIUMPH</span>
+                    <span class="scene-time">16-21s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">👋😍✍️💕</div>
+                        <div class="placeholder-text">Same girl inhales dreamily, writes phone number on his arm</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Phone Number on His Arm</h4>
+                    <p>Next day, same intersection. He raises arm to wave. Same girl leans toward him, inhales deeply, writes phone number on his forearm. Golden hour light.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Slow push-in</span>
+                        <span class="meta-tag">Bokeh</span>
+                        <span class="meta-tag">Sweet guitar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card end-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 7 — END CARD</span>
+                    <span class="scene-time">21-24s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🛵📦✨</div>
+                        <div class="placeholder-text">Product on vintage Vespa, Hanoi Old Quarter background</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Product on Vespa</h4>
+                    <p>Grace and Glow on vintage Vespa seat. Hanoi Old Quarter blurred behind. Tagline: <strong>"Smooth skin. No sweat. All charm."</strong></p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Static</span>
+                        <span class="meta-tag">Golden hour</span>
+                        <span class="meta-tag">VO: "Grace and Glow"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STORYBOARD 3 ==================== -->
+    <div class="storyboard-section">
+        <div class="storyboard-title">
+            <h2>🎬 STORYBOARD 3: "THE KARAOKE NIGHTMARE"</h2>
+            <div class="subtitle">Location: Vietnamese Karaoke Room | Duration: 24s | Minimal Dialogue</div>
+        </div>
+        <div class="scenes-grid">
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 1 — SETUP</span>
+                    <span class="scene-time">0-3s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🎤🙌🪩🎵</div>
+                        <div class="placeholder-text">Karaoke room, guy holds mic with both arms raised dramatically</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>High Note — Arms Up!</h4>
+                    <p>Colorful karaoke room. Guy holds mic, raises BOTH arms for a dramatic high note. Friends on couch with beer. Disco ball, neon lights.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Low Angle</span>
+                        <span class="meta-tag">Neon colors</span>
+                        <span class="meta-tag">Ballad intro</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 2 — DISASTER</span>
+                    <span class="scene-time">3-7s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">📺💥🍺💥🪩⬇️</div>
+                        <div class="placeholder-text">TV cracks, drinks explode, disco ball falls, wig flies off</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Apocalypse Karaoke</h4>
+                    <p>TOTAL CHAOS: TV cracks, beer explodes, wig flies off, friend slides off couch, disco ball drops, cactus dies. Guy still singing, oblivious.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">6 Quick Cuts</span>
+                        <span class="meta-tag">Whip Pans</span>
+                        <span class="meta-tag">Explosion SFX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 3 — OBLIVIOUS</span>
+                    <span class="scene-time">7-9s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">💀💀💀🎤❓</div>
+                        <div class="placeholder-text">Everyone "dead" on floor, guy confused with mic</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>"Was my singing that bad?"</h4>
+                    <p>Everyone "dead" on floor and couches. Guy stands alone holding mic, confused and innocent. Dead silence then crickets.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Static Wide</span>
+                        <span class="meta-tag">Silence</span>
+                        <span class="meta-tag">Cricket SFX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 4 — PRODUCT INTRO</span>
+                    <span class="scene-time">9-12s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">😷🐛➡️📦</div>
+                        <div class="placeholder-text">Friend army-crawls with mask, slides product like grenade</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Army Crawl Delivery</h4>
+                    <p>Friend in face mask army-crawls on floor, slides Grace and Glow across the shiny karaoke floor like a soldier sliding a grenade.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Ground Level</span>
+                        <span class="meta-tag">Tracking</span>
+                        <span class="meta-tag">Military SFX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 5 — APPLICATION</span>
+                    <span class="scene-time">12-16s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🚿✨●→✨🟣</div>
+                        <div class="placeholder-text">Bathroom: Apply serum with neon lighting, center outward</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Neon Bathroom Application</h4>
+                    <p>Karaoke venue bathroom. Applies Grace and Glow on clean underarm — center outward, all directions, even. Neon pink/purple reflections in mirror.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Macro Close-up</span>
+                        <span class="meta-tag">Neon Grade</span>
+                        <span class="meta-tag">Spa music</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 6 — TRIUMPH</span>
+                    <span class="scene-time">16-21s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🎤🙌🎉👩💕</div>
+                        <div class="placeholder-text">Sings again, friends cheer, girl hugs arm, confetti!</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Karaoke Redemption!</h4>
+                    <p>Arms up again. Friends brace... then RELAX! Girl hugs his arm. Everyone cheers. Confetti falls. Disco ball spins.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Dolly In</span>
+                        <span class="meta-tag">Party music</span>
+                        <span class="meta-tag">Applause</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card end-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 7 — END CARD</span>
+                    <span class="scene-time">21-24s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">📦🎤🪩</div>
+                        <div class="placeholder-text">Product + mic, neon glow, "Hit the high notes, not their noses"</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Product + Karaoke Mic</h4>
+                    <p>Grace and Glow next to karaoke mic. Neon purple/pink glow. Disco bokeh. Tagline: <strong>"Hit the high notes, not their noses."</strong></p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Static</span>
+                        <span class="meta-tag">Neon BG</span>
+                        <span class="meta-tag">VO: "Grace and Glow"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STORYBOARD 4 ==================== -->
+    <div class="storyboard-section">
+        <div class="storyboard-title">
+            <h2>🎬 STORYBOARD 4: "THE CHỢ BẾN THÀNH INCIDENT"</h2>
+            <div class="subtitle">Location: Chợ Bến Thành Market, HCMC | Duration: 24s | 1 Line Only: "DÙNG ĐI CON!"</div>
+        </div>
+        <div class="scenes-grid">
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 1 — SETUP</span>
+                    <span class="scene-time">0-3s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🏪🧳☝️📦</div>
+                        <div class="placeholder-text">Bến Thành market, guy reaches up to high shelf</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Market Reach</h4>
+                    <p>Packed Bến Thành market interior. Guy reaches UP for souvenir on high shelf. Tourists, colorful stalls, hanging lanterns around.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Wide Establishing</span>
+                        <span class="meta-tag">Handheld</span>
+                        <span class="meta-tag">Market ambiance</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 2 — SHOCKWAVE</span>
+                    <span class="scene-time">3-7s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">💥🧳🥥🐟📱</div>
+                        <div class="placeholder-text">Slow-mo shockwave: bags drop, coconuts crack, fish belly-up</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Michael Bay Market Explosion</h4>
+                    <p>SLOW-MO: Visible shockwave from armpit. Tourists drop bags. Coconuts crack. Fish float belly-up. Selfie stick melts. Over-the-top absurd.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">120fps Slow-mo</span>
+                        <span class="meta-tag">VFX Ripple</span>
+                        <span class="meta-tag">Action score</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 3 — BÀ BA</span>
+                    <span class="scene-time">7-9s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">👩‍🦳💥📦👉</div>
+                        <div class="placeholder-text">Tough market auntie SLAMS product on counter: "DÙNG ĐI CON!"</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>"DÙNG ĐI CON!" — Bà Ba</h4>
+                    <p>Tough Vietnamese market auntie — completely unfazed — SLAMS Grace and Glow on counter, points aggressively at guy. Iconic auntie energy.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Low Angle</span>
+                        <span class="meta-tag">Intimidating</span>
+                        <span class="meta-tag">SLAM SFX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 4 — APPLICATION</span>
+                    <span class="scene-time">9-13s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">😰⚡●→✨</div>
+                        <div class="placeholder-text">Terrified, applies product fast (scared of Bà Ba)</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Scared Straight Application</h4>
+                    <p>Terrified of Bà Ba, frantically applies serum on clean underarm — center outward, all directions. Sped up x2 for comedy. Market blurred behind.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Close-up x2 speed</span>
+                        <span class="meta-tag">Handheld</span>
+                        <span class="meta-tag">Rush music</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 5 — TRIUMPH</span>
+                    <span class="scene-time">13-19s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">✨🌸😊👩‍🦳👍</div>
+                        <div class="placeholder-text">Sparkle wave! Flowers bloom, tourists happy, Bà Ba nods</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Golden Sparkle Wave</h4>
+                    <p>Reaches up again. Golden sparkle wave radiates. Tourists inhale happily. Flowers bloom on stalls. Bà Ba nods approvingly. Angelic moment.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">120fps Dolly</span>
+                        <span class="meta-tag">Golden VFX</span>
+                        <span class="meta-tag">Angelic choir</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card end-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 6 — END CARD</span>
+                    <span class="scene-time">19-24s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">📦🌸🏛️</div>
+                        <div class="placeholder-text">Product with market flowers, Bến Thành arch in background</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Market Flowers End Card</h4>
+                    <p>Grace and Glow surrounded by Vietnamese market flowers. Bến Thành arch blurred behind. Tagline: <strong>"Tame the beast. Glow the skin."</strong></p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Static</span>
+                        <span class="meta-tag">Golden hour</span>
+                        <span class="meta-tag">VO: "Grace and Glow"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STORYBOARD 5 ==================== -->
+    <div class="storyboard-section">
+        <div class="storyboard-title">
+            <h2>🎬 STORYBOARD 5: "THE GYM BRO"</h2>
+            <div class="subtitle">Location: Modern Gym, Ho Chi Minh City | Duration: 24s | Zero Dialogue</div>
+        </div>
+        <div class="scenes-grid">
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 1 — SETUP</span>
+                    <span class="scene-time">0-3s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">💪😎💪🪞</div>
+                        <div class="placeholder-text">Muscular guy, double bicep pose in mirror, arms up</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Double Bicep Pose</h4>
+                    <p>Modern HCMC gym. Muscular guy in tank top finishes pull-ups, lands, strikes double bicep pose — arms fully raised. Admires himself in mirror.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Mirror Shot</span>
+                        <span class="meta-tag">Rack Focus</span>
+                        <span class="meta-tag">EDM pump-up</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 2 — DISASTER</span>
+                    <span class="scene-time">3-7s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🏃‍♀️💨🏋️💀🪞💥🌵💀</div>
+                        <div class="placeholder-text">Girl flies off treadmill, dumbbells rust, mirror cracks, cactus dies</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Gym Apocalypse</h4>
+                    <p>Girl flies off treadmill. Squat guy collapses. Dumbbells RUST instantly. Mirror CRACKS. Cactus DIES. Guy still posing, oblivious.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">5 Whip Pans</span>
+                        <span class="meta-tag">Rapid SFX</span>
+                        <span class="meta-tag">Cartoon-level</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 3 — EVACUATION</span>
+                    <span class="scene-time">7-9s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🏃🏃🏃🚪...💪❓</div>
+                        <div class="placeholder-text">Everyone runs out Benny Hill style, guy alone confused</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Benny Hill Evacuation</h4>
+                    <p>Entire gym evacuates in comical fast-motion (2x speed). Guy left alone, still posing, completely confused.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Static Wide</span>
+                        <span class="meta-tag">2x Speed</span>
+                        <span class="meta-tag">Benny Hill music</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 4 — PRODUCT INTRO</span>
+                    <span class="scene-time">9-12s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">👩‍🦳☣️🧹📦😐</div>
+                        <div class="placeholder-text">Cleaning lady in hazmat suit places product, zero eye contact</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Hazmat Cleaning Lady</h4>
+                    <p>Cleaning lady in full HAZMAT SUIT casually mops by. Places Grace and Glow on bench without looking. Keeps mopping. Stone-faced. Zero acknowledgment.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Side Tracking</span>
+                        <span class="meta-tag">Deadpan</span>
+                        <span class="meta-tag">Mop SFX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 5 — APPLICATION</span>
+                    <span class="scene-time">12-16s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">💪✨●→✨🎧</div>
+                        <div class="placeholder-text">ASMR close-up: muscular arm, serum application, satisfying</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>ASMR Locker Room Application</h4>
+                    <p>Gym locker room. ASMR-style extreme close-up: muscular arm applies Grace and Glow serum on clean underarm. Center → outward → all directions → smooth even coverage.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Macro ASMR</span>
+                        <span class="meta-tag">Soft light</span>
+                        <span class="meta-tag">Satisfying audio</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 6 — TRIUMPH</span>
+                    <span class="scene-time">16-21s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">💪📸👩📸👃😲🌸</div>
+                        <div class="placeholder-text">Girls take selfies, guy sniffs impressed, cactus BLOOMS!</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>From Zero to Hero</h4>
+                    <p>Poses again. Girls gather for selfies. One guy sniffs his armpit (impressed!). The dead cactus now BLOOMS with a pink flower. Total reversal.</p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Circular Dolly</span>
+                        <span class="meta-tag">Triumphant music</span>
+                        <span class="meta-tag">Camera shutters</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene-card end-card">
+                <div class="scene-header">
+                    <span class="scene-number">SCENE 7 — END CARD</span>
+                    <span class="scene-time">21-24s</span>
+                </div>
+                <div class="scene-image-container">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">📦🏋️✨</div>
+                        <div class="placeholder-text">Product + dumbbell, "Strong body. Smooth underarm. Zero stink."</div>
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <h4>Gym Bench End Card</h4>
+                    <p>Grace and Glow on gym bench next to chrome dumbbell. Dark dramatic lighting. Tagline: <strong>"Strong body. Smooth underarm. Zero stink."</strong></p>
+                    <div class="scene-meta">
+                        <span class="meta-tag">Static</span>
+                        <span class="meta-tag">Spot Light</span>
+                        <span class="meta-tag">VO: "Grace and Glow"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPECS TABLE -->
+    <div class="specs-table">
+        <h3>📐 TECHNICAL SPECIFICATIONS</h3>
+        <table>
+            <tr><td>Duration</td><td>24 seconds per variant</td></tr>
+            <tr><td>Aspect Ratio</td><td>9:16 (TikTok/Reels) or 16:9 (YouTube)</td></tr>
+            <tr><td>Frame Rate</td><td>24fps (slow-mo: 120fps)</td></tr>
+            <tr><td>Color Grade</td><td>Before: desaturated / After: warm, vibrant</td></tr>
+            <tr><td>VFX</td><td>Stink wave ripple, sparkle effects, fast-motion</td></tr>
+            <tr><td>Dialogue</td><td>Max 1 line per variant (physical comedy priority)</td></tr>
+            <tr><td>Product</td><td>Grace and Glow Black Opium 50ml — purple tube</td></tr>
+            <tr><td>Key Ingredients</td><td>Niacinamide 5% + AHA 0.5%</td></tr>
+            <tr><td>Application Method</td><td>Clean skin → center of armpit → outward all directions → even</td></tr>
+            <tr><td>Locations</td><td>Saigon elevator, Hanoi traffic, Karaoke, Bến Thành, HCMC gym</td></tr>
+            <tr><td>Actors Needed</td><td>3-5 per variant + extras</td></tr>
+            <tr><td>Music Strategy</td><td>Dramatic/horror (before) vs romantic/upbeat (after)</td></tr>
+        </table>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>Grace and Glow Black Opium Smooth Deodorant Serum | Storyboard Document | 5 Variants x 24s</p>
+        <p>Created for production reference — Replace placeholder images with AI-generated or real photography</p>
+    </div>
+
+</body>
+</html>
